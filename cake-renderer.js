@@ -15,7 +15,7 @@
   const RADIUS = 1.6;
   const FROST_THICKNESS = 0.08;
   const TOP = 0.98;
-  const HEADLINE_FONT = '"Birthday Roboto", "Segoe UI Black", "Arial Black", Arial, sans-serif';
+  const HEADLINE_FONT = '"Birthday Headline", "Segoe UI Black", "Arial Black", Arial, sans-serif';
   const ANGLE_MIN = -28 * Math.PI / 180;
   const ANGLE_MAX = 30 * Math.PI / 180;
   const CENTER = [1, 0, 0];
@@ -785,7 +785,7 @@
     }
   });
 
-  const headlineFont = '900 136px "Birthday Roboto"';
+  const headlineFont = '900 136px "Birthday Headline"';
   document.fonts.load(headlineFont, "HAPPY BIRTHDAY")
     .then(() => {
       if (!document.fonts.check(headlineFont, "HAPPY BIRTHDAY")) {

@@ -15,7 +15,7 @@ Confetti falls, and the wish appears above, drawn only with letters, numbers and
 
 ## Web Version
 
-Open `index.html` in a browser to view the animation rendered directly with JavaScript and Canvas (no video playback). The headline uses a bundled Roboto Black webfont so it renders consistently across devices. Press Space to pause or resume, and R to restart.
+Open `index.html` in a browser to view the animation rendered directly with JavaScript and Canvas (no video playback). The headline prefers Segoe UI Black when available and uses a bundled Roboto Black fallback for consistent rendering on mobile devices. Press Space to pause or resume, and R to restart.
 
 ## Technology
 

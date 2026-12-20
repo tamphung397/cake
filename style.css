@@ -12,8 +12,8 @@ body {
 }
 
 @font-face {
-  font-family: "Birthday Roboto";
-  src: url("fonts/roboto-black.woff2") format("woff2");
+  font-family: "Birthday Headline";
+  src: local("Segoe UI Black"), url("fonts/roboto-black.woff2") format("woff2");
   font-style: normal;
   font-weight: 900;
   font-display: block;

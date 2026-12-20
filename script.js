@@ -29,6 +29,9 @@ playMusic();
 window.addEventListener("keydown", (event) => {
   if (event.code === "Space") {
     event.preventDefault();
+    if (music.paused && !music.ended) {
+      playMusic();
+    }
     if (animation.paused) {
       animation.play();
     } else {
@@ -41,6 +44,9 @@ window.addEventListener("keydown", (event) => {
 });
 
 animation.addEventListener("click", () => {
+  if (music.paused && !music.ended) {
+    playMusic();
+  }
   if (animation.paused) {
     animation.play();
   } else {

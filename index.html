@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Cake - JIN2</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <video
+        id="cakeAnimation"
+        class="cake-animation"
+        src="birthday-cake.mp4"
+        autoplay
+        loop
+        muted
+        playsinline
+        aria-label="Birthday Cake ASCII animation by JIN2"
+      ></video>
+      <audio
+        id="birthdayMusic"
+        autoplay
+        preload="auto"
+        aria-label="Happy Birthday instrumental"
+      >
+        <source src="cake2.mp3" type="audio/mpeg" />
+        <source src="cake2.m4a" type="audio/mp4" />
+        <source src="cake2.wav" type="audio/wav" />
+      </audio>
+      <div class="audio-prompt" id="audioPrompt" role="status" aria-live="polite" hidden>
+        <span id="audioPromptMessage">Tự phát bị chặn. Chạm để bật nhạc.</span>
+        <button id="playMusicButton" type="button">Phát nhạc</button>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

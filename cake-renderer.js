@@ -3,6 +3,7 @@
   const ctx = canvas.getContext("2d", { alpha: false });
   const WIDTH = 1080;
   const HEIGHT = 960;
+  const MAX_HEADLINE_WIDTH = WIDTH * 0.82;
   const CELL_WIDTH = 9;
   const CELL_HEIGHT = 14;
   const COLS = WIDTH / CELL_WIDTH;
@@ -331,15 +332,19 @@
 
   function textCoverage(text, scale, rowFraction) {
     const roundedScale = Math.round(scale * 100) / 100;
-    const key = `${text}:${roundedScale}:${rowFraction}`;
-    if (textCache.has(key)) return textCache.get(key);
     textContext.setTransform(1, 0, 0, 1, 0, 0);
+    textContext.font = `${Math.max(1, Math.floor(136 * roundedScale))}px "Segoe UI Black", "Arial Black", Arial, sans-serif`;
+    const desiredFontSize = Math.max(1, Math.floor(136 * roundedScale));
+    const measuredWidth = textContext.measureText(text).width;
+    const fontSize = Math.max(1, Math.floor(desiredFontSize * Math.min(1, MAX_HEADLINE_WIDTH / measuredWidth)));
+    const key = `${text}:${fontSize}:${rowFraction}`;
+    if (textCache.has(key)) return textCache.get(key);
     textContext.clearRect(0, 0, textCanvas.width, textCanvas.height);
     textContext.setTransform(1 / 3, 0, 0, 3 / 14, 0, 0);
     textContext.textAlign = "center";
     textContext.textBaseline = "middle";
     textContext.fillStyle = "#fff";
-    textContext.font = `${136 * roundedScale}px "Segoe UI Black", "Arial Black", Arial, sans-serif`;
+    textContext.font = `${fontSize}px "Segoe UI Black", "Arial Black", Arial, sans-serif`;
     textContext.fillText(text, COLS * CELL_WIDTH / 2, ROWS * rowFraction * CELL_HEIGHT);
     const pixels = textContext.getImageData(0, 0, textCanvas.width, textCanvas.height).data;
     const coverage = new Float32Array(cells);

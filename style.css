@@ -26,6 +26,12 @@ body {
   aspect-ratio: 9 / 8;
 }
 
+@media (max-width: 600px) {
+  .cake-animation {
+    image-rendering: pixelated;
+  }
+}
+
 .music-toggle {
   position: fixed;
   top: calc(12px + env(safe-area-inset-top));

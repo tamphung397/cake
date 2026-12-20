@@ -333,7 +333,7 @@
   function textCoverage(text, scale, rowFraction) {
     const roundedScale = Math.round(scale * 100) / 100;
     textContext.setTransform(1, 0, 0, 1, 0, 0);
-    textContext.font = `${Math.max(1, Math.floor(136 * roundedScale))}px "Segoe UI Black", "Arial Black", Arial, sans-serif`;
+    textContext.font = `900 ${Math.max(1, Math.floor(136 * roundedScale))}px "Segoe UI Black", "Arial Black", Arial, sans-serif`;
     const desiredFontSize = Math.max(1, Math.floor(136 * roundedScale));
     const measuredWidth = textContext.measureText(text).width;
     const fontSize = Math.max(1, Math.floor(desiredFontSize * Math.min(1, MAX_HEADLINE_WIDTH / measuredWidth)));
@@ -344,7 +344,7 @@
     textContext.textAlign = "center";
     textContext.textBaseline = "middle";
     textContext.fillStyle = "#fff";
-    textContext.font = `${fontSize}px "Segoe UI Black", "Arial Black", Arial, sans-serif`;
+    textContext.font = `900 ${fontSize}px "Segoe UI Black", "Arial Black", Arial, sans-serif`;
     textContext.fillText(text, COLS * CELL_WIDTH / 2, ROWS * rowFraction * CELL_HEIGHT);
     const pixels = textContext.getImageData(0, 0, textCanvas.width, textCanvas.height).data;
     const coverage = new Float32Array(cells);

@@ -6,7 +6,13 @@ on:
       - main
     paths:
       - "BIRTHDAY-CAKE/**"
+      - "index.html"
+      - "style.css"
+      - "script.js"
+      - "birthday-cake.mp4"
+      - "cake2.*"
       - ".github/workflows/deploy-birthday-cake.yml"
+      - "BIRTHDAY-CAKE/.github/workflows/deploy-birthday-cake.yml"
   workflow_dispatch:
 
 permissions:
@@ -26,10 +32,23 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Find site directory
+        id: site
+        shell: bash
+        run: |
+          if [[ -f BIRTHDAY-CAKE/index.html ]]; then
+            echo "path=BIRTHDAY-CAKE" >> "$GITHUB_OUTPUT"
+          elif [[ -f index.html ]]; then
+            echo "path=." >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not find index.html at the repository root or in BIRTHDAY-CAKE/." >&2
+            exit 1
+          fi
+
       - name: Upload Birthday Cake site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./BIRTHDAY-CAKE
+          path: ${{ steps.site.outputs.path }}
 
   deploy:
     environment:

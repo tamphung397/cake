@@ -15,6 +15,7 @@
   const RADIUS = 1.6;
   const FROST_THICKNESS = 0.08;
   const TOP = 0.98;
+  const HEADLINE_FONT = '"Birthday Roboto", "Segoe UI Black", "Arial Black", Arial, sans-serif';
   const ANGLE_MIN = -28 * Math.PI / 180;
   const ANGLE_MAX = 30 * Math.PI / 180;
   const CENTER = [1, 0, 0];
@@ -333,7 +334,7 @@
   function textCoverage(text, scale, rowFraction) {
     const roundedScale = Math.round(scale * 100) / 100;
     textContext.setTransform(1, 0, 0, 1, 0, 0);
-    textContext.font = `900 ${Math.max(1, Math.floor(136 * roundedScale))}px "Segoe UI Black", "Arial Black", Arial, sans-serif`;
+    textContext.font = `900 ${Math.max(1, Math.floor(136 * roundedScale))}px ${HEADLINE_FONT}`;
     const desiredFontSize = Math.max(1, Math.floor(136 * roundedScale));
     const measuredWidth = textContext.measureText(text).width;
     const fontSize = Math.max(1, Math.floor(desiredFontSize * Math.min(1, MAX_HEADLINE_WIDTH / measuredWidth)));
@@ -344,7 +345,7 @@
     textContext.textAlign = "center";
     textContext.textBaseline = "middle";
     textContext.fillStyle = "#fff";
-    textContext.font = `900 ${fontSize}px "Segoe UI Black", "Arial Black", Arial, sans-serif`;
+    textContext.font = `900 ${fontSize}px ${HEADLINE_FONT}`;
     textContext.fillText(text, COLS * CELL_WIDTH / 2, ROWS * rowFraction * CELL_HEIGHT);
     const pixels = textContext.getImageData(0, 0, textCanvas.width, textCanvas.height).data;
     const coverage = new Float32Array(cells);
@@ -784,7 +785,19 @@
     }
   });
 
-  reset();
-  animationId = requestAnimationFrame(animate);
+  const headlineFont = '900 136px "Birthday Roboto"';
+  document.fonts.load(headlineFont, "HAPPY BIRTHDAY")
+    .then(() => {
+      if (!document.fonts.check(headlineFont, "HAPPY BIRTHDAY")) {
+        throw new Error("The bundled birthday headline font is unavailable.");
+      }
+    })
+    .catch((error) => {
+      console.error("Could not load the bundled birthday headline font.", error);
+    })
+    .then(() => {
+      reset();
+      animationId = requestAnimationFrame(animate);
+    });
   window.addEventListener("pagehide", () => cancelAnimationFrame(animationId), { once: true });
 })();

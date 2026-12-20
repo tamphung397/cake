@@ -15,7 +15,7 @@ Confetti falls, and the wish appears above, drawn only with letters, numbers and
 
 ## Web Version
 
-Open `index.html` in a browser to view the Python-rendered animation. Press Space to pause or resume, and R to restart.
+Open `index.html` in a browser to view the animation rendered directly with JavaScript and Canvas (no video playback). Press Space to pause or resume, and R to restart.
 
 ## Technology
 

@@ -9,8 +9,8 @@ on:
       - "index.html"
       - "style.css"
       - "script.js"
-      - "birthday-cake.mp4"
       - "cake2.*"
+      - "images/**"
       - ".github/workflows/deploy-birthday-cake.yml"
       - "BIRTHDAY-CAKE/.github/workflows/deploy-birthday-cake.yml"
   workflow_dispatch:

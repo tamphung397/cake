@@ -8,19 +8,28 @@
   </head>
   <body>
     <main class="stage">
-      <video
-        id="cakeAnimation"
+      <canvas
+        id="cakeCanvas"
         class="cake-animation"
-        src="birthday-cake.mp4"
-        autoplay
-        loop
-        muted
-        playsinline
+        width="1080"
+        height="960"
+        role="img"
         aria-label="Birthday Cake ASCII animation by JIN2"
-      ></video>
+      ></canvas>
+      <button
+        class="music-toggle"
+        id="musicToggle"
+        type="button"
+        aria-label="Tắt nhạc"
+        aria-pressed="true"
+      >
+        <span aria-hidden="true">♫</span>
+        <span id="musicToggleLabel">Tắt nhạc</span>
+      </button>
       <audio
         id="birthdayMusic"
         autoplay
+        loop
         preload="auto"
         aria-label="Happy Birthday instrumental"
       >
@@ -33,6 +42,7 @@
         <button id="playMusicButton" type="button">Phát nhạc</button>
       </div>
     </main>
+    <script src="cake-renderer.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
